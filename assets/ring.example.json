@@ -1,0 +1,16 @@
+{
+  "source": "Synthetic example only. No device measurements.",
+  "example": true,
+  "segments": 16,
+  "magnet_inner_radius_mm": 19,
+  "magnet_outer_radius_mm": 28,
+  "back_iron_mm": 4,
+  "air_gap_mm": 2.5,
+  "conductor_mm": 4,
+  "segment_gap_deg": 0.9,
+  "first_center_deg": 0,
+  "magnetization": {"signed_order": 2, "phase_deg": 0},
+  "scale": 1.0,
+  "font": "TimesNewRomanPSMT",
+  "font_pt": 9
+}

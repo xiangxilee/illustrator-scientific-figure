@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "decision_date": "2026-12-10",
+  "color_space": "sRGB",
+  "qualitative": {
+    "name": "Paul Tol bright",
+    "source": "S2, version 2022.10",
+    "hex": [
+      "#4477AA",
+      "#EE6677",
+      "#228833",
+      "#CCBB44",
+      "#66CCEE",
+      "#AA3377",
+      "#BBBBBB"
+    ],
+    "annotation_black": "#000000"
+  },
+  "background": {
+    "name": "Paul Tol pale",
+    "source": "S1, issue 3.2, p.6 Fig.6",
+    "hex": [
+      "#BBCCEE",
+      "#CCEEFF",
+      "#CCDDAA",
+      "#EEEEBB",
+      "#FFCCCC",
+      "#DDDDDD"
+    ]
+  },
+  "curves": {
+    "retain_line_styles": true,
+    "retain_markers": true,
+    "preserve_category_mapping_across_figures": true
+  },
+  "fields": {
+    "sequential": {
+      "name": "batlow",
+      "author": "Fabio Crameri"
+    },
+    "diverging": {
+      "name": "roma",
+      "author": "Fabio Crameri",
+      "center": "physically meaningful reference"
+    },
+    "lut_archived": true,
+    "lut_distribution": "cmcrameri 2.0.2",
+    "lut_source": "S5",
+    "lut_files": {
+      "batlow": "配色_assets/batlow.txt",
+      "roma": "配色_assets/roma.txt"
+    },
+    "require_units_and_colorbar": true
+  },
+  "missing_data": {
+    "do_not_replace_with_zero": true
+  },
+  "structure": {
+    "magnet": "#99DDFF",
+    "conductor": "#EE8866",
+    "back_iron": "#DDDDDD",
+    "arrow": "#225555",
+    "outline": "#000000"
+  }
+}
