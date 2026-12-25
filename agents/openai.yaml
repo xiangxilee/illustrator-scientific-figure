@@ -1,4 +1,4 @@
 interface:
-  display_name: "Illustrator 科研绘图"
-  short_description: "用 Illustrator 绘制可编辑的机械与电磁示意图，排版、校验并导出论文插图"
-  default_prompt: "使用 $illustrator-scientific-figure 按我的资料绘制可编辑的科研论文图，检查后输出 AI、PDF 和高清 PNG。"
+  display_name: "Illustrator 工科科研绘图 2.0"
+  short_description: "从论文原图提炼设计方法，用 Illustrator 绘制、修改和核查可编辑工程插图"
+  default_prompt: "用 $illustrator-scientific-figure 根据我的资料设计工科论文图，查阅相关文献原图，核实科学关系，绘制可编辑母版并检查成品。"

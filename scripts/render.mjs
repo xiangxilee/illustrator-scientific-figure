@@ -20,7 +20,7 @@ if(!cfg.enabled||t.type!=='stdio'||!path.isAbsolute(t.args[0])||!t.args[0].endsW
 const req=createRequire(t.args[0]);
 const sdk=async m=>import(pathToFileURL(req.resolve('@modelcontextprotocol/sdk/client/'+m+'.js')).href);
 const {Client}=await sdk('index'),{StdioClientTransport}=await sdk('stdio');
-const client=new Client({name:'scientific-figure',version:'1.0.0'});
+const client=new Client({name:'scientific-figure',version:'2.0.0'});
 const transport=new StdioClientTransport({command:t.command,args:t.args,env:{...t.env,ILLUSTRATOR_ENABLE_RAW_JSX:'0'},stderr:'inherit'});
 fs.mkdirSync(out);fs.writeFileSync(dest('plan.json'),text);
 let ref={};
@@ -43,6 +43,7 @@ async function inspect(){
 try {
  await client.connect(transport);
  const status=await call('status');save('status',status);
+ await call('documents');
  for(const font of new Set([...operations,...edit].map(o=>o.fontName).filter(Boolean))){
  const f=await call('fonts',{query:font});if(!JSON.stringify(f).includes(JSON.stringify(font)))throw Error('Missing font '+font);}
  const doc=await call('create_document',create,true);
@@ -60,10 +61,11 @@ try {
  const qa=await call('preflight');save('preflight',qa);
  console.log(id,items.length,'objects',qa.summary);
 
+ await call('preview',{scale:260});
  for(const format of ['ai','pdf','png','svg']){
  const spec={format,path:dest('figure.'+format)};
  if(format==='ai')spec.bindDocument=true;
  if(format==='png')spec.dpi=600;
  const r=await call('export',spec,true);save(format,r);console.log(format,r.validation);
- if(format==='ai')await call('preview',{scale:260});}
+ }
 }finally{await client.close()}

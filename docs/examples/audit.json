@@ -1,0 +1,63 @@
+{
+  "placed_width_mm": 164.0,
+  "min_pt_hint": 7,
+  "findings": [],
+  "incomplete": [],
+  "svg": {
+    "viewBox": [
+      0.0,
+      0.0,
+      464.8819,
+      144.56693
+    ],
+    "declared_width": null,
+    "text": 14,
+    "image_elements": 0,
+    "estimated_pt": [
+      9.5
+    ]
+  },
+  "pdf": {
+    "pages": 1,
+    "first_page_mm": [
+      164.0,
+      51.0
+    ],
+    "text_spans": 14,
+    "images": 0,
+    "fonts": [
+      "TimesNewRomanPS-ItalicMT",
+      "TimesNewRomanPSMT"
+    ],
+    "placed_pt": [
+      9.5
+    ]
+  },
+  "png": {
+    "pixels": [
+      3874,
+      1205
+    ],
+    "dpi": [
+      599.9988,
+      599.9988
+    ],
+    "placed_ppi": 600.0
+  },
+  "artboard_mm": [
+    164,
+    51
+  ],
+  "planned_text": 14,
+  "palette_hints": {
+    "background": "#FFFFFF",
+    "contrast_under_3": [],
+    "gray_delta_L_under_10": [
+      [
+        "#225555",
+        "#AA3377",
+        8.7
+      ]
+    ]
+  }
+}

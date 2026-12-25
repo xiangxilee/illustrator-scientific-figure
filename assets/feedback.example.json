@@ -1,0 +1,44 @@
+{
+  "title": "DC motor speed loop - illustrative architecture",
+  "source": "Teaching example. Single negative feedback with speed measurement in reference units. No performance or hardware claims.",
+  "example": true,
+  "canvas_mm": [164, 51],
+  "style": {
+    "font": "TimesNewRomanPSMT", "italic_font": "TimesNewRomanPS-ItalicMT",
+    "font_pt": 9.5, "line_pt": 0.75, "head_pt": 4.8,
+    "colors": {"ink":"#182C40", "control":"#BBCCEE", "drive":"#CCEEFF", "plant":"#EEEEBB", "measurement":"#CCDDAA", "feedback":"#225555", "load":"#AA3377", "paper":"#FFFFFF"}
+  },
+  "nodes": {
+    "sum": {"shape":"ellipse", "label":"Σ", "color":"paper", "ports":{"W":"in", "E":"out", "S":"in"}},
+    "pid": {"label":"PID controller", "color":"control", "ports":{"W":"in", "E":"out"}},
+    "drive": {"label":"Power stage", "color":"drive", "ports":{"W":"in", "E":"out"}},
+    "motor": {"label":"DC motor", "color":"plant", "ports":{"W":"in", "E":"out", "N":"in"}},
+    "branch": {"shape":"dot", "color":"ink", "ports":{"W":"in", "S":"out", "E":"out"}},
+    "sense": {"label":"Speed sensor", "color":"measurement", "ports":{"E":"in", "W":"out"}},
+    "input": {"shape":"terminal", "ports":{"E":"out"}},
+    "load": {"shape":"terminal", "ports":{"S":"out"}},
+    "output": {"shape":"terminal", "ports":{"W":"in"}}
+  },
+  "layout": {
+    "input":[3,21,1,1], "sum":[23,21,8,8], "pid":[49,21,28,12], "drive":[85,21,24,12],
+    "motor":[120,21,24,12], "branch":[141,21,1.4,1.4], "sense":[85,41,28,11],
+    "load":[120,3,1,1], "output":[161,21,1,1]
+  },
+  "edges": [
+    {"id":"command", "from":"input.E", "to":"sum.W", "label":"Target"},
+    {"id":"error", "from":"sum.E", "to":"pid.W", "label":"e", "italic":true},
+    {"id":"actuate", "from":"pid.E", "to":"drive.W", "label":"u", "italic":true},
+    {"id":"voltage", "from":"drive.E", "to":"motor.W", "label":"V", "italic":true},
+    {"id":"disturb", "from":"load.S", "to":"motor.N", "label":"Load torque", "color":"load"},
+    {"id":"shaft", "from":"motor.E", "to":"branch.W", "arrow":false},
+    {"id":"speed", "from":"branch.E", "to":"output.W", "label":"Speed"},
+    {"id":"sample", "from":"branch.S", "to":"sense.E", "color":"feedback"},
+    {"id":"return", "from":"sense.W", "to":"sum.S", "label":"Measured speed", "color":"feedback"}
+  ],
+  "routes": {
+    "command":{"at":[10.5,17]}, "error":{"at":[31,17]}, "actuate":{"at":[68,17]}, "voltage":{"at":[102.5,17]},
+    "disturb":{"at":[132,7]}, "speed":{"at":[151,17]}, "sample":{"via":[[141,41]]},
+    "return":{"via":[[23,41]], "at":[47,37]}
+  },
+  "annotations": [{"id":"positive", "text":"+", "at":[17.5,17.7]}, {"id":"negative", "text":"−", "at":[19.5,27], "color":"feedback"}]
+}
